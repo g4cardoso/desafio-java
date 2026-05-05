@@ -15,7 +15,7 @@ services:
 
   api:
     build: . # Manda o Docker construir a imagem usando o nosso Dockerfile
-    container_name:- DB_HOST=postgres # Aqui a mágica acontece: substitui o "localhost" pelo nome do container do banco! portfolio_api
+    container_name: portfolio_api
     ports:
       - "8080:8080"
     environment:
