@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: portfolio_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: adminpassword
+      POSTGRES_DB: portfolio_manager
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build: . # Manda o Docker construir a imagem usando o nosso Dockerfile
+    container_name:- DB_HOST=postgres # Aqui a mágica acontece: substitui o "localhost" pelo nome do container do banco! portfolio_api
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/portfolio_manager
+    depends_on:
+      - postgres # Garante que a API só vai tentar subir depois que o banco subir
+
+volumes:
+  postgres_data:
